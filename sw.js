@@ -1,12 +1,12 @@
 // 圏外でも開けるように、アプリの中身を端末にしまっておく所。論文と書き込みには触らない（それは js/store.js）。
 // 下の VER と FILES は build.py が書く。中身が1文字でも変わると VER が変わり、新しい版として配られる。
 "use strict";
-const VER = "9-57b90ea547";
+const VER = "9-9e57f7a7c2";
 const FILES = {
- "icons/icon-180.png": "b2f7b2b9a39390bcb2fd54bf45ecaa6ce0fe247ebac0ce86761addf6be57ff87",
- "icons/icon-192.png": "87ea40635faddb917ffd27313a8b7ba3fd31abfc344f6d65a7c2812109a7f140",
- "icons/icon-512-maskable.png": "99508955f98ba313b7e3702ee42b5f1dd794c45d8011f27fb73bba10171a3338",
- "icons/icon-512.png": "81d026f63f19e4d9c29d95e79e365ccd2034e23eba80004565b626d82c09e2fa",
+ "icons/icon-180.png": "d7ce5497c4391e7bd8e978a82e63489ca4df61691a8b7b924cd59b582f26f71e",
+ "icons/icon-192.png": "0ffa1e4c12c95a66b9a0c9b2eabe5311488d875cd33353a1ebc87cc468327dce",
+ "icons/icon-512-maskable.png": "f9649d2a14cd44dc124d931729350f077cf36d60418e431bc7f1e3cb40cbb2ea",
+ "icons/icon-512.png": "17fa1de354750b54eaa4a373d8604ec98190f7d03f5ff5835bf0e4d2dca763e1",
  "index.html": "4453a1d220ddf9f177ad9eebe2400b4902480871dcea1d97ae36831814ff8579",
  "js/app.js": "b212af42f62702732a2ce94059186f37ad09989e0efe097031d7a7ea264dc8df",
  "js/check.js": "b4f4c0889eff61119d1b07a84cca09281645bd14c8f7ab903da6f1ce2d54e130",
@@ -20,7 +20,7 @@ const FILES = {
  "js/stage.js": "46bd3d9986e38e3f814804ea7b381a4f369771f930ad7783810db5e9382903cc",
  "js/store.js": "4ea77feb0b55fc4dd9a9b365382d72fe18d79d7e8f98b4ae1793ab7086fb98e4",
  "js/text.js": "37e7884847327f381c300f49ac0919b013e89425dbcfb6202f3fbfd8d64fe455",
- "js/web.js": "9bae05776dc429f8d9b0b402f3a23c9e5bb3050fc4b7f602015205f415935c49",
+ "js/web.js": "0bdb79c7f4f5ab359e5a415cc7f011733d145c6f850daa950e25c9804eedd14e",
  "lib/LICENSES.txt": "e2b956e3573d42f1079c3ff83c0b9f37960db2f92c59ae61775c6c0717065eb0",
  "lib/NOTICE.txt": "3f0cb0f51684d8b8a30a0d6acdcc7d36ae3a5b323609e356fdae7a024aebe2b4",
  "lib/pdf-data.js": "20014820cb8bc21d535e0b6000fbea685327732378cad9b0702ace4d6e5b0f7c",
@@ -55,7 +55,12 @@ async function fill() {
   for (const f of Object.keys(FILES)) if (!(await c.match(urlOf(f)))) await c.put(urlOf(f), await take(f, olds));
 }
 
-self.addEventListener("install", (e) => e.waitUntil(fill()));
+/** 取りこめなかったわけを、開いている画面に知らせる */
+async function tellWhy(e) {
+  for (const c of await self.clients.matchAll({ includeUncontrolled: true, type: "window" })) c.postMessage({ why: String((e && e.message) || e).slice(0, 120) });
+  throw e;
+}
+self.addEventListener("install", (e) => e.waitUntil(fill().catch(tellWhy)));
 self.addEventListener("activate", (e) => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k.startsWith(PRE) && k !== CACHE) await caches.delete(k);
   await self.clients.claim();

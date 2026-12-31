@@ -12,7 +12,7 @@ if (navigator.standalone === true) document.documentElement.classList.add("home"
 /* 読む画面では、道具の所を2本指で広げても画面全体は拡大しない（論文の拡大は stage.js） */
 document.addEventListener("gesturestart", (e) => { if (!$("read").hidden) e.preventDefault(); });
 
-let reg = null, mine = false;
+let reg = null, mine = false, why = "";
 function offer() { $("webNew").hidden = false; say("新しい版があります"); }
 /** しまってあるファイルが全部そろっているかを sw.js に聞く。足りなければ取り寄せてもらう */
 function ready(w) {
@@ -39,7 +39,7 @@ const settled = (w) => new Promise((ok) => {
 });
 async function follow(w) {
   const first = !reg.active;
-  if (!(await settled(w))) { if (first) say("圏外で開く準備ができませんでした。電波のある所で開き直してください"); return false; }
+  if (!(await settled(w))) { if (first) say("圏外で開く準備ができませんでした。電波のある所で開き直してください" + why); return false; }
   if (!first) offer();
   return true;
 }
@@ -50,7 +50,7 @@ async function checkNew() {
   try {
     await reg.update();
     const w = reg.installing;
-    if (w) { say("新しい版を取りこんでいます"); if (!(await settled(w))) { say("新しい版を取りこめませんでした。数分待って、もう一度押してください"); return; } }
+    if (w) { say("新しい版を取りこんでいます"); if (!(await settled(w))) { say("新しい版を取りこめませんでした。数分待って、もう一度押してください" + why); return; } }
     if (reg.waiting) offer(); else await tell("最新の版です。");
   } catch (e) { say("いまは確かめられません。電波のある所で押してください"); }
   finally { $("webCheck").disabled = false; }
@@ -58,6 +58,8 @@ async function checkNew() {
 async function start() {
   if (!sw) { say("このブラウザでは、圏外では開けません"); return; }
   let had = !!sw.controller;
+  sw.addEventListener("message", (e) => { if (e.data && e.data.why) why = "（" + e.data.why + "）"; });
+  if (sw.startMessages) sw.startMessages();
   sw.addEventListener("controllerchange", () => {
     if (mine) { mine = false; location.reload(); } // 自分で「更新する」を押した
     else if (had) offer(); // ほかの画面で更新された。押すと開き直す
