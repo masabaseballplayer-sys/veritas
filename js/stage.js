@@ -115,8 +115,8 @@ function makeStage(el, on) {
     clearTimeout(f.timer);
     flip = null;
     slide(0);
-    freeSize();
     if (go) show(f.n); else pg[f.n - 1].el.hidden = f.n !== cur;
+    freeSize(); // 並べ終えてから。先に戻すと、となりに置いたページの分のスクロールバーが一瞬出て、位置がずれる
   }
   function turn(dir) { // 1ページめくる
     if (flip && flip.timer) stopFlip(flip.go);
