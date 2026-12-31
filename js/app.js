@@ -1,7 +1,7 @@
 // 棚（論文の一覧）と読む画面。保存は store.js、PDFとの行き来は pdfio.js、渡すのは share.js に任せる。
 "use strict";
 {
-const VERSION = "9"; // 直すたびに上げる。「番号」の窓に出る
+const VERSION = "10"; // 直すたびに上げる。「番号」の窓に出る
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const UI_KEY = "ronbun-kakunin.ui.v1";
@@ -741,7 +741,7 @@ function drawNotes() {
     const c = el("article", "note" + (g.done ? " ok" : "")), f = el("div", "foot"), d = el("button", "done"), side = Math.max(1, Math.min(1 + MARGIN, g.x1 > PAST ? 1 + MARGIN : 1));
     const pic = addPic("button", { p: g.p, box: Notes.frameOf(g, stage.ratio(g.p), side, 0.42), ids: new Set(g.ids) });
     pic.setAttribute("aria-label", "p." + g.p + "の書き込みへ移る");
-    pic.onclick = () => startWalk({ kind: "ink", at: g });
+    pic.onclick = () => startWalk({ kind: "ink", at: sameNote(g) || g }); // 一覧で「済」にしたあとでも、今の状態で開く
     drawDone(d, g.done);
     d.onclick = () => { const q = sameNote(g), on = d.getAttribute("aria-pressed") !== "true"; if (!q) return; setDone(q, on); drawDone(d, on); c.classList.toggle("ok", on); }; // しぼりこみ中でも、その場に残す（押し間違えたらすぐ戻せる）
     f.append(el("span", "", "p." + g.p + (g.x0 > 1 ? "　余白" : "")), d);

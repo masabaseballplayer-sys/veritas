@@ -1,13 +1,13 @@
 // 圏外でも開けるように、アプリの中身を端末にしまっておく所。論文と書き込みには触らない（それは js/store.js）。
 // 下の VER と FILES は build.py が書く。中身が1文字でも変わると VER が変わり、新しい版として配られる。
 "use strict";
-const VER = "9-f0637fe570";
+const VER = "10-bf1dc68b49";
 const FILES = {
  "icons/icon2-180.png": "a2f70e1251c81ad88fdd3d1532723a67787bb18c2231b9a094727cca5540f572",
  "icons/icon2-192.png": "afb8ddb0017b3431af04d0f5da8bd31f857dbf4a066c9cf9c70895cb84865e45",
  "icons/icon2-512.png": "0db6bc2dab5f6cfddfc789aff514f69d7fa03404cf79083b53af3c9387c0a840",
- "index.html": "23ea415a37578cd22856dc8d9f9d3aad1efdc90e4720a3d357de2a62f91e614b",
- "js/app.js": "b212af42f62702732a2ce94059186f37ad09989e0efe097031d7a7ea264dc8df",
+ "index.html": "b3a4b44cdebc0a54f86f05fc3ace7a4dcb50febd7fe58c2c9ad0bf29af8e6731",
+ "js/app.js": "f1621b1c806f35f07c7f6f261b3d868c5c0b23d34e80adde005b0b5ef1c6a0d9",
  "js/check.js": "b4f4c0889eff61119d1b07a84cca09281645bd14c8f7ab903da6f1ce2d54e130",
  "js/docs.js": "a0a8eb4d01e3a7649b2aaaabe7e97cd4a7d3af65cda07473a8f3bdba5dd78355",
  "js/guess.js": "502935ad9a35ee6b93284cd42523d9ddcd259d5fd394778d0e7a9285c3fc073d",
@@ -16,7 +16,7 @@ const FILES = {
  "js/notes.js": "2888cd78bde7d0bdb6bbe098834ec535e24404cb55159cb0772f7e6d80ff977f",
  "js/pdfio.js": "559b941702418673bd9251b8ecebed2c3df9e58639688d76d31c5f433ab52e6a",
  "js/share.js": "7c728a8a3ad1caa3735c048896c766c31bbaa8f31b53e14a8b076ea017978220",
- "js/stage.js": "46bd3d9986e38e3f814804ea7b381a4f369771f930ad7783810db5e9382903cc",
+ "js/stage.js": "03f106c0ec1cba4d2ff404bd8813a31857b162e152af38383b7e74acf306ba7d",
  "js/store.js": "4ea77feb0b55fc4dd9a9b365382d72fe18d79d7e8f98b4ae1793ab7086fb98e4",
  "js/text.js": "37e7884847327f381c300f49ac0919b013e89425dbcfb6202f3fbfd8d64fe455",
  "js/web.js": "0bdb79c7f4f5ab359e5a415cc7f011733d145c6f850daa950e25c9804eedd14e",

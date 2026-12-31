@@ -18,7 +18,10 @@ function makeStage(el, on) {
   let flat = false, room = 0; // room：番号の窓に隠れないよう、下に足しておく余白
   let side = 0, tabs = false; // side：書くために右へ足す余白（ページの幅に対する割合）。tabs：しまってある余白の書き込みを知らせるか
   /** 倍率1のときの、論文のページの幅。余白を足したら、余白まで入れて幅いっぱいにする */
-  const baseW = () => Math.min(el.clientWidth - PAD * 2, 1200 * (1 + side)) / (1 + side);
+  const baseW = () => Math.min(el.clientWidth - Math.max(0, bar - barNow()) - PAD * 2, 1200 * (1 + side)) / (1 + side);
+  /** スクロールバーの幅。場所を取るバー（パソコン）は、いま出ていなくても空けておく。出入りのたびにページの大きさが変わると、並べ直しが続いてしまう */
+  let bar = 0;
+  const barNow = () => Math.max(0, el.offsetWidth - el.clientWidth);
   const wideW = () => pageW * (1 + side);
   /** ページ全体が収まる倍率（幅いっぱいが1） */
   const wholeZ = () => Math.min(1, Math.max(0.1, (el.clientHeight - PAD * 2) / (baseW() * ((pg[cur - 1] || pg[0] || { ratio: 1.41 }).ratio))));
@@ -33,6 +36,7 @@ function makeStage(el, on) {
     if (!pdf || !el.clientWidth) return;
     const at = keepPos && pageW ? anchor() : null;
     stopFlip();
+    bar = barNow() || bar;
     z = okZ(z);
     pageW = baseW() * z;
     let y = PAD;
@@ -91,9 +95,18 @@ function makeStage(el, on) {
     if (!g) return;
     draw(g);
     place(g, el.scrollLeft + dir * el.clientWidth + leftOf() - startX(), el.scrollTop + flatTop(g));
+    holdSize();
     g.el.hidden = false;
+  }
+  /** めくる間はスクロールを止める。いつも出ているスクロールバーが消えて幅が変わると、並べ直しが走ってめくりが取り消されるので、その幅は枠で埋めておく */
+  function holdSize() {
+    if (el.style.overflow === "hidden") return;
+    const w = barNow(), h = el.offsetHeight - el.clientHeight;
+    if (w > 0) el.style.borderRight = w + "px solid transparent";
+    if (h > 0) el.style.borderBottom = h + "px solid transparent";
     el.style.overflow = "hidden";
   }
+  function freeSize() { el.style.overflow = el.style.borderRight = el.style.borderBottom = ""; }
   function slide(dx, ms) { inner.style.transition = ms ? `transform ${ms}ms ease-out` : ""; inner.style.transform = dx ? `translateX(${dx}px)` : ""; }
   /** 途中のめくりを終わらせる。go が true なら、となりのページへ進んだことにする */
   function stopFlip(go) {
@@ -102,7 +115,7 @@ function makeStage(el, on) {
     clearTimeout(f.timer);
     flip = null;
     slide(0);
-    el.style.overflow = "";
+    freeSize();
     if (go) show(f.n); else pg[f.n - 1].el.hidden = f.n !== cur;
   }
   function turn(dir) { // 1ページめくる
@@ -468,7 +481,7 @@ function makeStage(el, on) {
   }
   if (typeof ResizeObserver !== "undefined") {
     let lastW = 0, lastH = 0;
-    const sizeWatch = new ResizeObserver(() => { if (el.clientWidth !== lastW || (flat && el.clientHeight !== lastH)) { lastW = el.clientWidth; lastH = el.clientHeight; layout(true); } else paintSoon(); });
+    const sizeWatch = new ResizeObserver(() => { if (el.clientWidth !== lastW || (flat && el.clientHeight !== lastH)) { lastW = el.clientWidth; lastH = el.clientHeight; if (flip && flip.go) stopFlip(true); layout(true); } else paintSoon(); });
     sizeWatch.observe(el);
   }
 
