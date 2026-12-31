@@ -36,6 +36,16 @@ function makeStage(el, on) {
     if (!pdf || !el.clientWidth) return;
     const at = keepPos && pageW ? anchor() : null;
     stopFlip();
+    const w0 = el.clientWidth;
+    arrange();
+    if (el.clientWidth !== w0) arrange(); // 並べたことでスクロールバーが出た・消えたときは、その幅に合わせてもう1度
+    pan();
+    if (at) restore(at);
+    on.zoom(z, wholeZ());
+    paint();
+    on.view();
+  }
+  function arrange() {
     bar = barNow() || bar;
     z = okZ(z);
     pageW = baseW() * z;
@@ -50,11 +60,6 @@ function makeStage(el, on) {
     inner.style.width = total() + "px";
     inner.style.height = (flat ? Math.max(el.clientHeight, pg[cur - 1].h + PAD * 2) : y) + room + "px";
     inner.style.setProperty("--k", Math.min(1, pageW / 640));
-    pan();
-    if (at) restore(at);
-    on.zoom(z, wholeZ());
-    paint();
-    on.view();
   }
   function place(g, x, y) { g.el.style.cssText = `left:${x}px;top:${y}px;width:${pageW}px;height:${g.h}px`; }
   /** 指の動きのうち、ブラウザに任せる向き。横に送るときは、横の動きをこちらで受け取る */
