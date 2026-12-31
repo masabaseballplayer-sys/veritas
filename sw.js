@@ -1,7 +1,7 @@
 // 圏外でも開けるように、アプリの中身を端末にしまっておく所。論文と書き込みには触らない（それは js/store.js）。
 // 下の VER と FILES は build.py が書く。中身が1文字でも変わると VER が変わり、新しい版として配られる。
 "use strict";
-const VER = "9-9e57f7a7c2";
+const VER = "9-32472f96dd";
 const FILES = {
  "icons/icon-180.png": "d7ce5497c4391e7bd8e978a82e63489ca4df61691a8b7b924cd59b582f26f71e",
  "icons/icon-192.png": "0ffa1e4c12c95a66b9a0c9b2eabe5311488d875cd33353a1ebc87cc468327dce",
@@ -28,7 +28,7 @@ const FILES = {
  "lib/pdf.min.js": "978fd1b2d134a98e98966186a97777bebf87d8e770dadab1ece3687e21a5aa6c",
  "lib/pdf.worker.min.js": "38cde5311957b86bc3669f93e7d2566de333a90055ed6635bef60d9bf00e96f2",
  "manifest.webmanifest": "4d79fb79bf28b6b7fbe249541b16201327a2104c784c37ff669404df75a057a3",
- "web.css": "f59dbb303981bf17e3bfa55705389886500517884d8e081e50008224a4155cb9"
+ "web.css": "962836631e0768bf9ba264b43b543eec10524908042df18fb504860f15a06473"
 };
 // 同じ github.io にあるほかのアプリと保存場所が共通なので、この名前で始まるものだけを扱う
 const PRE = "veritas:", CACHE = PRE + VER;

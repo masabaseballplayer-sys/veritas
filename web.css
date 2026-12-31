@@ -10,3 +10,5 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 #web button{color:var(--key);font-weight:600}
 /* ホーム画面から開いたときは、共有メニューの中の「"ファイル"に保存」を使う（保存のボタンだと、PDFの画面から戻りにくいため） */
 .home #outShare:not([hidden])~#outSave{display:none}
+/* 広い画面でも、論文の並びの左端を見出しとそろえる */
+#papers,#said{max-width:none}
