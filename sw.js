@@ -1,13 +1,12 @@
 // 圏外でも開けるように、アプリの中身を端末にしまっておく所。論文と書き込みには触らない（それは js/store.js）。
 // 下の VER と FILES は build.py が書く。中身が1文字でも変わると VER が変わり、新しい版として配られる。
 "use strict";
-const VER = "9-32472f96dd";
+const VER = "9-f0637fe570";
 const FILES = {
- "icons/icon-180.png": "d7ce5497c4391e7bd8e978a82e63489ca4df61691a8b7b924cd59b582f26f71e",
- "icons/icon-192.png": "0ffa1e4c12c95a66b9a0c9b2eabe5311488d875cd33353a1ebc87cc468327dce",
- "icons/icon-512-maskable.png": "f9649d2a14cd44dc124d931729350f077cf36d60418e431bc7f1e3cb40cbb2ea",
- "icons/icon-512.png": "17fa1de354750b54eaa4a373d8604ec98190f7d03f5ff5835bf0e4d2dca763e1",
- "index.html": "4453a1d220ddf9f177ad9eebe2400b4902480871dcea1d97ae36831814ff8579",
+ "icons/icon2-180.png": "a2f70e1251c81ad88fdd3d1532723a67787bb18c2231b9a094727cca5540f572",
+ "icons/icon2-192.png": "afb8ddb0017b3431af04d0f5da8bd31f857dbf4a066c9cf9c70895cb84865e45",
+ "icons/icon2-512.png": "0db6bc2dab5f6cfddfc789aff514f69d7fa03404cf79083b53af3c9387c0a840",
+ "index.html": "23ea415a37578cd22856dc8d9f9d3aad1efdc90e4720a3d357de2a62f91e614b",
  "js/app.js": "b212af42f62702732a2ce94059186f37ad09989e0efe097031d7a7ea264dc8df",
  "js/check.js": "b4f4c0889eff61119d1b07a84cca09281645bd14c8f7ab903da6f1ce2d54e130",
  "js/docs.js": "a0a8eb4d01e3a7649b2aaaabe7e97cd4a7d3af65cda07473a8f3bdba5dd78355",
@@ -27,7 +26,7 @@ const FILES = {
  "lib/pdf-lib.min.js": "0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f",
  "lib/pdf.min.js": "978fd1b2d134a98e98966186a97777bebf87d8e770dadab1ece3687e21a5aa6c",
  "lib/pdf.worker.min.js": "38cde5311957b86bc3669f93e7d2566de333a90055ed6635bef60d9bf00e96f2",
- "manifest.webmanifest": "4d79fb79bf28b6b7fbe249541b16201327a2104c784c37ff669404df75a057a3",
+ "manifest.webmanifest": "6e6dfe349e82d04846d0db9a45a3df8124a151fc3053d957e891cc3807e3d7c3",
  "web.css": "962836631e0768bf9ba264b43b543eec10524908042df18fb504860f15a06473"
 };
 // 同じ github.io にあるほかのアプリと保存場所が共通なので、この名前で始まるものだけを扱う
