@@ -1,0 +1,12 @@
+/* Webアプリとしての見た目だけ。ほかは index.html の中 */
+html{overflow:hidden;overscroll-behavior:none}
+/* 画面の丸みや切り欠き、下の横棒にかからないようにする */
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:linear-gradient(var(--field),var(--field)) 0 0/100% env(safe-area-inset-top) no-repeat var(--bg)}
+#webHome,#webNew{padding:12px max(20px,5vw);font-size:15px;background:var(--keybg)}
+#webHome b{display:block}
+#webNew{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+#webNew button{background:var(--solid);color:#fff;font-weight:700;border-radius:10px;padding:0 20px}
+#web{margin-top:auto;padding:10px max(20px,5vw) 18px;font-size:13.5px;color:var(--mute);display:flex;flex-wrap:wrap;align-items:center;gap:0 14px}
+#web button{color:var(--key);font-weight:600}
+/* ホーム画面から開いたときは、共有メニューの中の「"ファイル"に保存」を使う（保存のボタンだと、PDFの画面から戻りにくいため） */
+.home #outShare:not([hidden])~#outSave{display:none}

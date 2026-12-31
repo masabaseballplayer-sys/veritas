@@ -1,0 +1,16 @@
+{
+  "name": "論文確認",
+  "short_name": "論文確認",
+  "description": "論文のPDFに手書きで書き込み、番号や引用の先を窓で見て、PDFで渡す",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e3e9e5",
+  "theme_color": "#e3e9e5",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
