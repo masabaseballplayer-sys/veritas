@@ -1,18 +1,22 @@
 // 圏外でも開けるように、アプリの中身を端末にしまっておく所。論文と書き込みには触らない（それは js/store.js）。
 // 下の VER と FILES は build.py が書く。中身が1文字でも変わると VER が変わり、新しい版として配られる。
 "use strict";
-const VER = "10-b0ae241047";
+const VER = "11-da72210bf3";
 const FILES = {
  "icons/icon2-180.png": "a2f70e1251c81ad88fdd3d1532723a67787bb18c2231b9a094727cca5540f572",
  "icons/icon2-192.png": "afb8ddb0017b3431af04d0f5da8bd31f857dbf4a066c9cf9c70895cb84865e45",
  "icons/icon2-512.png": "0db6bc2dab5f6cfddfc789aff514f69d7fa03404cf79083b53af3c9387c0a840",
- "index.html": "b3a4b44cdebc0a54f86f05fc3ace7a4dcb50febd7fe58c2c9ad0bf29af8e6731",
- "js/app.js": "f1621b1c806f35f07c7f6f261b3d868c5c0b23d34e80adde005b0b5ef1c6a0d9",
+ "img/man-read.png": "ece1402cffeaed6f72bd5a0a63dce4ae37e17b86b1c30722b69f8cc29c61f5cc",
+ "img/man-refs.png": "809efffc743020d367e860e8afb843ab58953deef2857b023dcbb045c08d5924",
+ "index.html": "9b4a39d809056d92687bf8574cac8a8ec93a7e386acf5aa2b95a44d7496a018f",
+ "js/app.js": "bb024270f7fc5b24ae66595fb907a080af63bafb7e4e360f4d24f0a1c5ed6c4a",
  "js/check.js": "b4f4c0889eff61119d1b07a84cca09281645bd14c8f7ab903da6f1ce2d54e130",
  "js/docs.js": "a0a8eb4d01e3a7649b2aaaabe7e97cd4a7d3af65cda07473a8f3bdba5dd78355",
  "js/guess.js": "502935ad9a35ee6b93284cd42523d9ddcd259d5fd394778d0e7a9285c3fc073d",
+ "js/help.js": "ce418f6a1f2462435761faeadafc24afe7a9eabc7a340da8ede9d2a74548b0c1",
  "js/ink.js": "4c3a48b2c8ba1be721e8262752183f0dade1396e9a272bc243d154ff4816527f",
  "js/links.js": "7e0de0a58751f54cff8e9059a534cb83f2c0ba90b488ba27f46b9b4d248a56d8",
+ "js/manual.js": "fbc01472f6bc110f18fa43d38638a09156d8740c6acc5f2dd8a99fc2c7c6b3a2",
  "js/notes.js": "2888cd78bde7d0bdb6bbe098834ec535e24404cb55159cb0772f7e6d80ff977f",
  "js/pdfio.js": "559b941702418673bd9251b8ecebed2c3df9e58639688d76d31c5f433ab52e6a",
  "js/share.js": "7c728a8a3ad1caa3735c048896c766c31bbaa8f31b53e14a8b076ea017978220",

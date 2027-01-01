@@ -1,7 +1,7 @@
 // 棚（論文の一覧）と読む画面。保存は store.js、PDFとの行き来は pdfio.js、渡すのは share.js に任せる。
 "use strict";
 {
-const VERSION = "10"; // 直すたびに上げる。「番号」の窓に出る
+const VERSION = "11"; // 直すたびに上げる。「番号」の窓に出る
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const UI_KEY = "ronbun-kakunin.ui.v1";
